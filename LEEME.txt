@@ -1,0 +1,4 @@
+404 REALITY
+Abre index.html en tu navegador. Mantén index.html, style.css y script.js en la misma carpeta.
+Para publicar: crea un repositorio en GitHub, sube los tres archivos a la raíz, entra en Settings > Pages, selecciona Deploy from a branch, main y / (root), y guarda.
+No requiere dependencias externas. El sonido se genera con Web Audio tras pulsar el botón.
