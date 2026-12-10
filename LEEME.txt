@@ -1,1 +1,1 @@
-Sube todos los archivos de esta carpeta a la raíz del repositorio 404-reality y confirma que se sustituyen index.html, style.css y script.js. Inicio, Explorar y cada actividad tienen su propio HTML. Comprueba el despliegue en Actions y recarga la web.
+Sube todos los archivos de esta carpeta a la raíz del repositorio. Los juegos llevan JavaScript integrado en cada HTML para evitar problemas de carga. Conserva style.css.
