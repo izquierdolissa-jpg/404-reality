@@ -1,0 +1,20 @@
+const $=id=>document.getElementById(id);if($('hero-art')){const svg=$('hero-art');for(let i=0;i<22;i++){const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');for(const [k,v] of Object.entries({cx:200,cy:200,rx:185-i*7.7,ry:125-i*4.9,transform:`rotate(${i*8} 200 200)`,fill:'none',stroke:'#22212b','stroke-width':2}))e.setAttribute(k,v);svg.append(e)}}
+if($('reveal')){
+$('reveal').onclick=()=>{const show=$('guides').getAttribute('visibility')==='hidden';$('guides').setAttribute('visibility',show?'visible':'hidden');$('vision-result').textContent=show?'Las dos líneas miden lo mismo. Las puntas cambian la percepción.':'';$('reveal').textContent=show?'Ocultar solución':'Mostrar solución'};
+}
+if($('color-toggle')){
+$('color-toggle').onclick=()=>{$('color-demo').classList.toggle('same');$('color-toggle').textContent=$('color-demo').classList.contains('same')?'Restaurar contraste':'Igualar fondos'};
+}
+if($('memory-start')){
+let memoryTimeout;$('memory-start').onclick=()=>{clearTimeout(memoryTimeout);const panel=$('memory-panel');panel.textContent='Cama · almohada · noche · manta · descanso · sueño · cansancio';$('memory-start').disabled=true;memoryTimeout=setTimeout(()=>{panel.textContent='¿Aparecía la palabra «dormir»?';for(const choice of ['Sí','No']){const b=document.createElement('button');b.textContent=choice;b.onclick=()=>{panel.textContent=(choice==='No'?'¡Correcto! ':'No aparecía. ')+'Las palabras relacionadas pueden generar un falso recuerdo.';$('memory-start').disabled=false};panel.append(b)}},6500)};
+}
+if($('sound')){
+let ctx,osc=[],soundTimeout;function stopSound(){clearTimeout(soundTimeout);for(const o of osc){try{o.stop()}catch{}}osc=[];if(ctx){ctx.close().catch(()=>{});ctx=null}$('sound-status').textContent='Audio detenido.'} $('stop').onclick=stopSound;$('sound').onclick=async()=>{stopSound();try{ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();const t=ctx.currentTime;for(let j=0;j<7;j++){const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type='sine';for(let i=0;i<=120;i++){const p=(j+i/20)%7;const f=55*2**p;const a=.045*Math.sin(Math.PI*p/7)**2;o.frequency.setValueAtTime(f,t+i*.1);g.gain.setValueAtTime(a,t+i*.1)}o.start(t);o.stop(t+12.1);osc.push(o)}$('sound-status').textContent='Reproduciendo durante 12 segundos…';soundTimeout=setTimeout(stopSound,12200)}catch{$('sound-status').textContent='El navegador no pudo reproducir el audio.'}};
+}
+if($('timer')){
+let start=null;$('timer').onclick=()=>{if(start===null){start=performance.now();$('timer').textContent='Detener';$('time-result').textContent='Calculando…'}else{const s=(performance.now()-start)/1000;$('time-result').textContent=`${s.toFixed(2)} s · diferencia: ${Math.abs(s-10).toFixed(2)} s`;start=null;$('timer').textContent='Reintentar'}};
+}
+if($('word')){
+const names=['Rojo','Azul','Verde','Morado'],colors=['#c62828','#205ac0','#187442','#843bb0'],questions=[[0,1],[2,3],[1,0],[3,2],[0,3],[2,1],[3,0],[1,2]];let q=0,score=0,begin=performance.now();function render(){ $('answers').replaceChildren();if(q===8){$('word').classList.add('finished');$('word').style.color='#22212b';$('word').textContent=`Has acertado ${score} de 8`; $('feedback').textContent='Prueba terminada. La interferencia entre lectura y color puede dificultar la tarea.';$('restart').hidden=false;return}$('word').classList.remove('finished');const [word,ink]=questions[q];$('word').textContent=names[word].toUpperCase();$('word').style.color=colors[ink];names.forEach((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{if(i===ink){score++;$('feedback').textContent='¡Correcto!'}else $('feedback').textContent=`La respuesta era ${names[ink]}.`;q++;render()};$('answers').append(b)})}$('restart').onclick=()=>{q=0;score=0;$('restart').hidden=true;$('feedback').textContent='';render()};render();
+}
+document.querySelectorAll('.tile[data-href]').forEach(tile=>tile.addEventListener('click',e=>{if(!e.target.closest('a'))location.href=tile.dataset.href}));
