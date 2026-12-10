@@ -1,1 +1,1 @@
-Sube todos los archivos de esta carpeta al repositorio 404-reality, en la rama main y en la raíz. Sustituye los archivos anteriores. Cada actividad tiene su propio HTML. No subas el ZIP.
+Sube todos los archivos de esta carpeta a la raíz del repositorio 404-reality y confirma que se sustituyen index.html, style.css y script.js. Inicio, Explorar y cada actividad tienen su propio HTML. Comprueba el despliegue en Actions y recarga la web.
